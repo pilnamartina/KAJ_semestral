@@ -1,0 +1,61 @@
+.recents h2 {
+  font-size: 26px;
+  margin: 20px 0 16px;
+}
+
+.cards {
+  display: grid;
+  gap: 18px;
+}
+
+.diary-card {
+  min-height: 96px;
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  box-shadow: 0 6px 10px #0003;
+  background: #dcffd7;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.diary-card:nth-child(2n) {
+  background: #aee8d4;
+}
+
+.diary-card:nth-child(3n) {
+  background: #a8d8f5;
+}
+
+.diary-card:nth-child(4n) {
+  background: #ff7883;
+}
+
+.diary-card:hover {
+  transform:
+  scale(1.03)
+  rotate(0.5deg)
+  rotateX(4deg);
+  filter: brightness(1.04);
+  
+}
+
+.card-icon {
+  font-size: 42px;
+}
+
+.diary-card h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.diary-card p {
+  margin: 4px 0 0;
+}
+
+.arrow {
+  font-size: 46px;
+  color: #555;
+}

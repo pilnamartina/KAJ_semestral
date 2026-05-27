@@ -1,0 +1,52 @@
+import "./style.css";
+import "./WebComponents";
+
+import { Router, type Route } from "./Router";
+import { HomePage } from "./pages/HomePage";
+import { FormPage } from "./pages/FormPage";
+import { StatsPage } from "./pages/StatsPage";
+import { Navbar } from "./components/Navbar/Navbar";
+
+const app = document.querySelector("#app") as HTMLElement;
+
+app.innerHTML = `
+  <div class="phone">
+    <header class="topbar">
+      <h1>Eczema Diary</h1>
+    </header>
+
+    <div id="navbarRoot"></div>
+
+    <main id="pageRoot"></main>
+  </div>
+`;
+
+const pageRoot = document.querySelector("#pageRoot") as HTMLElement;
+const navbarRoot = document.querySelector("#navbarRoot") as HTMLElement;
+
+const router = new Router(pageRoot, {
+  home: () => new HomePage(pageRoot, (route) => router.navigate(route)).render(),
+  new: () => new FormPage(pageRoot, (route) => router.navigate(route)).render(),
+  stats: () => new StatsPage(pageRoot).render()
+});
+
+function renderNavbar(): void {
+  navbarRoot.replaceChildren();
+
+  const navbar = new Navbar({
+    activeRoute: router.currentRoute,
+    onNavigate: (route) => router.navigate(route as Route),
+    items: [
+      { label: "Home", route: "home" },
+      { label: "New", route: "new" },
+      { label: "Stats", route: "stats" }
+    ]
+  });
+
+  navbarRoot.appendChild(navbar.render());
+}
+
+router.onChange = renderNavbar;
+
+renderNavbar();
+router.render();
