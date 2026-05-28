@@ -1,3 +1,7 @@
+.stats-page {
+  width: 100%;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -5,8 +9,7 @@
 }
 
 .stats-grid article,
-.chart-card,
-.media-card {
+.chart-card {
   background: #ffffffaa;
   border-radius: 20px;
   padding: 16px;
@@ -26,17 +29,17 @@
   margin-top: 18px;
 }
 
-svg {
+.chart-card svg {
   width: 100%;
   height: auto;
 }
 
-svg line {
+.chart-card svg line {
   stroke: #333;
   stroke-width: 3;
 }
 
-svg polyline {
+.chart-card svg polyline {
   fill: none;
   stroke: #ff6574;
   stroke-width: 5;
@@ -44,16 +47,14 @@ svg polyline {
   stroke-linejoin: round;
 }
 
-svg circle {
+.chart-card svg circle {
   fill: #ffce58;
   stroke: #333;
   stroke-width: 2;
 }
 
-.media-card {
-  margin-top: 18px;
-}
-
-audio {
-  width: 100%;
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
 }
