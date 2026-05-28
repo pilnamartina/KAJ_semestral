@@ -56,24 +56,20 @@
 @media (min-width: 900px) {
   .page {
     display: grid;
-    grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+    grid-template-columns: 1fr;
     grid-template-areas:
-      "search cards"
-      "new cards";
+      "search"
+      "new"
+      "cards";
     gap: 26px;
-    align-items: start;
   }
 
   .search-box {
     grid-area: search;
-    width: 100%;
-    margin: 0;
-    padding: 14px 20px;
-    border-radius: 24px;
   }
 
-  .search-box input {
-    font-size: 28px;
+  .new-entry {
+    grid-area: new;
   }
 
   #recentsRoot {
