@@ -1,8 +1,8 @@
-import { StorageService } from "../Storage";
-import type { DiaryEntryData, Mood, SkinArea } from "../types";
-import type { Route } from "../Router";
-import { Input } from "../components/Input/Input";
-import { Button } from "../components/Button/Button";
+import { StorageService } from "../../Storage";
+import type { DiaryEntryData, Mood, SkinArea } from "../../types";
+import type { Route } from "../../Router";
+import { Input } from "../../components/Input/Input";
+import { Button } from "../../components/Button/Button";
 import "./form.css";
 
 export class FormPage {
