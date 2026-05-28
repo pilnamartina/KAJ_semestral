@@ -37,9 +37,9 @@ export class DiaryEntry implements DiaryEntryData {
     return "Silné zhoršenie";
   }
 
-  get icon(): string {
-    if (this.score <= 3) return "🌸";
-    if (this.score <= 6) return "🌼";
-    return "❤️";
+  get iconType(): "low" | "medium" | "high" {
+  if (this.score <= 3) return "low";
+  if (this.score <= 6) return "medium";
+  return "high";
   }
 }

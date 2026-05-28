@@ -2,9 +2,9 @@ import "./style.css";
 import "./WebComponents";
 
 import { Router, type Route } from "./Router";
-import { HomePage } from "./pages/HomePage";
-import { FormPage } from "./pages/FormPage";
-import { StatsPage } from "./pages/StatsPage";
+import { HomePage } from "./pages/Home/HomePage";
+import { FormPage } from "./pages/Form/FormPage";
+import { StatsPage } from "./pages/Stats/StatsPage";
 import { Navbar } from "./components/Navbar/Navbar";
 
 const app = document.querySelector("#app") as HTMLElement;
