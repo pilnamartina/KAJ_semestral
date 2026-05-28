@@ -182,7 +182,7 @@ export class FormPage {
 
     const textarea = document.createElement("textarea");
     textarea.id = "note";
-    textarea.required = true;
+    textarea.required = false;
     textarea.minLength = 3;
     textarea.placeholder = "Ako sa dnes cítila pokožka?";
 

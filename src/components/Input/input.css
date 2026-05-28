@@ -20,10 +20,6 @@
   border-color: #ff8894;
 }
 
-.app-input input:valid {
-  border-color: #9be48e;
-}
-
 .app-input input[type="range"] {
   padding: 0;
   accent-color: #ff8894;

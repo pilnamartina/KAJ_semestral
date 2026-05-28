@@ -26,10 +26,6 @@
   border-color: #ff8894;
 }
 
-.entry-form textarea:valid {
-  border-color: #9be48e;
-}
-
 .entry-form textarea {
   min-height: 120px;
   resize: vertical;
