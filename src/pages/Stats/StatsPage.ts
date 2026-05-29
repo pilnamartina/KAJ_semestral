@@ -1,20 +1,16 @@
 import { StorageService } from "../../Storage";
 import type { DiaryEntryData } from "../../types";
+import { BasePage } from "../BasePage";
 import "./stats.css";
 
-export class StatsPage {
-  constructor(private root: HTMLElement) {}
+export class StatsPage extends BasePage {
 
   render(): void {
-    this.root.replaceChildren();
-
+    this.clearRoot();
     const entries = StorageService.getAll();
 
-    const page = document.createElement("section");
-    page.className = "page stats-page";
-
-    const title = document.createElement("h2");
-    title.textContent = "Štatistiky";
+    const page = this.createPage("stats-page");
+    const title = this.createTitle("Štatistiky");
 
     const statsGrid = this.createStatsGrid(entries);
     const chartCard = this.createChartCard(entries);

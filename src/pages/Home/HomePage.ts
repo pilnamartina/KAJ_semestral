@@ -3,24 +3,20 @@ import { StorageService } from "../../Storage";
 import type { Route } from "../../Router";
 import { Recents } from "../../components/Recents/Recents";
 import { NewDiaryButton } from "../../components/NewDiary/NewDiary";
+import { BasePage } from "../BasePage";
 import "./home.css";
 
-export class HomePage {
-  private root: HTMLElement;
-  private navigate: (route: Route) => void;
+export class HomePage extends BasePage {
 
-  constructor(root: HTMLElement, navigate: (route: Route) => void) {
-    this.root = root;
-    this.navigate = navigate;
+  constructor(root: HTMLElement, private navigate: (route: Route) => void) {
+  super(root);
   }
-
   render(): void {
     const entries = StorageService.getAll();
 
-    this.root.replaceChildren();
+    this.clearRoot();
 
-    const section = document.createElement("section");
-    section.className = "page";
+    const section = this.createPage();
 
     const searchBox = document.createElement("label");
     searchBox.className = "search-box";

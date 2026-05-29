@@ -3,26 +3,23 @@ import type { DiaryEntryData, Mood, SkinArea } from "../../types";
 import type { Route } from "../../Router";
 import { Input } from "../../components/Input/Input";
 import { Button } from "../../components/Button/Button";
+import { BasePage } from "../BasePage";
 import "./form.css";
 
-export class FormPage {
-  private root: HTMLElement;
-  private navigate: (route: Route) => void;
+export class FormPage extends BasePage {
+
   private photo?: string;
 
-  constructor(root: HTMLElement, navigate: (route: Route) => void) {
-    this.root = root;
-    this.navigate = navigate;
+  constructor(root: HTMLElement, private navigate: (route: Route) => void) {
+  super(root);
   }
 
   render(): void {
-    this.root.replaceChildren();
+    this.clearRoot();
 
-    const section = document.createElement("section");
-    section.className = "page";
+    const section = this.createPage();
 
-    const title = document.createElement("h2");
-    title.textContent = "Nový záznam";
+    const title = this.createTitle("Nový záznam");
 
     const form = document.createElement("form");
     form.className = "entry-form";
