@@ -8,11 +8,15 @@ export class Router {
   public onChange?: () => void;
 
   constructor(app: HTMLElement, routes: Record<Route, () => void>) {
-    this.app = app;
-    this.routes = routes;
+  this.app = app;
+  this.routes = routes;
 
-    window.addEventListener("popstate", () => this.render());
+  if (!location.hash) {
+    history.replaceState({}, "", "#/home");
   }
+
+  window.addEventListener("popstate", () => this.render());
+}
 
   navigate(route: Route): void {
     history.pushState({}, "", `#/${route}`);
