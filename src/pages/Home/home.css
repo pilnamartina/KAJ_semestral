@@ -6,20 +6,19 @@
   box-shadow: 0 6px 10px #0002;
   padding: 8px 14px;
   margin-bottom: 22px;
-}
 
-.search-box input {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 24px;
-  background: transparent;
-}
+  & input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 24px;
+    background: transparent;
+  }
 
-.search-box span {
-  font-size: 34px;
+  & span {
+    font-size: 34px;
+  }
 }
-
 .pencil {
   font-size: 34px;
 }
