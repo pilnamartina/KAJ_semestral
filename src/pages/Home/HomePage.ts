@@ -120,7 +120,7 @@ export class HomePage extends BasePage {
     import("../../components/Button/Button").then(({ Button }) => {
       const deleteButton = new Button({
         text: "Vymazať záznam",
-        variant: "danger",
+        variant: "delete",
         onClick: () => {
           const sound = new Audio("/delete.mp3");
           sound.volume = 0.4;

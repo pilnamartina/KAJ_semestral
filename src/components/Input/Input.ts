@@ -1,5 +1,6 @@
 import "./input.css";
 
+// Typy vstupov podporované v Input
 type InputType =
   | "text"
   | "date"
@@ -8,6 +9,7 @@ type InputType =
   | "search"
   | "number";
 
+  // Rozhranie pro možnosti konfigurácie vstupu
 interface InputOptions {
   id: string;
   label: string;
@@ -23,9 +25,11 @@ interface InputOptions {
   onChange?: (input: HTMLInputElement) => void;
 }
 
+// Trieda na vytvorenie znovupoužiteľného vstupného poľa
 export class Input {
   constructor(private options: InputOptions) {}
 
+  // Vytvorí a vráti vstupné pole s popisom
   render(): HTMLLabelElement {
     const wrapper = document.createElement("label");
     wrapper.className = "app-input";
@@ -67,12 +71,14 @@ export class Input {
       input.accept = this.options.accept;
     }
 
+    // Registrácia udalosti pri zadávaní hodnoty
     if (this.options.onInput) {
       input.addEventListener("input", () => {
         this.options.onInput?.(input.value, input);
       });
     }
 
+    // Registrácia udalosti pri zmene hodnoty
     if (this.options.onChange) {
       input.addEventListener("change", () => {
         this.options.onChange?.(input);

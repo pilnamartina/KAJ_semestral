@@ -1,7 +1,9 @@
 import "./button.css";
 
-type ButtonVariant = "primary" | "danger" | "nav";
+// Typ vzhľadu tlačidla
+type ButtonVariant = "primary" | "delete" | "nav";
 
+// Rozhranie pre možnosti tlačidla
 interface ButtonOptions {
   text: string;
   variant?: ButtonVariant;
@@ -17,7 +19,9 @@ export class Button {
     const button = document.createElement("button");
 
     button.type = this.options.type || "button";
+    // Nastavenie triedy pre vzhľad tlačidla
     button.className = `app-button ${this.options.variant || "primary"} ${this.options.className || ""}`;
+    // Nastavenie textu tlačidla  
     button.textContent = this.options.text;
 
     if (this.options.onClick) {

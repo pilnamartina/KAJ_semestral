@@ -2,17 +2,28 @@ import { DiaryEntry } from "../../DiaryEntry";
 import type { DiaryEntryData } from "../../types";
 import "./recents.css";
 
+// Knižnica dayjs pre formátovanie a čas
+import dayjs from "dayjs";
+import "dayjs/locale/sk";
+dayjs.locale("sk");
+import relativeTime from "dayjs/plugin/relativeTime";
+dayjs.extend(relativeTime);
+
+// Rozhranie pre možnosti komponentu Recents
 interface RecentsOptions {
   entries: DiaryEntryData[];
   onOpen: (entry: DiaryEntry) => void;
 }
 
+// Typ pre ikonku podla stavu z formulara
 type IconType = "low" | "medium" | "high";
 
+// Trieda zobrazujúca posledné denníkové záznamy
 export class Recents {
   private entries: DiaryEntry[];
 
   constructor(private options: RecentsOptions) {
+    // Premena dát na objekty DiaryEntry
     this.entries = options.entries.map((entry) => new DiaryEntry(entry));
   }
 
@@ -26,6 +37,7 @@ export class Recents {
     const cards = document.createElement("section");
     cards.className = "cards";
 
+    // Vytvorenie karty pre každý záznam
     this.entries.forEach((entry) => {
       const card = this.createCard(entry);
       cards.appendChild(card);
@@ -36,6 +48,7 @@ export class Recents {
     return section;
   }
 
+  // Vyfiltruje záznamy podľa vyhľadávaného textu
   update(entries: DiaryEntryData[], query: string): HTMLElement {
     const filtered = entries.filter((entry) => {
       const text = `${entry.date} ${entry.note} ${entry.triggers.join(" ")} ${entry.creams}`.toLowerCase();
@@ -48,6 +61,7 @@ export class Recents {
     }).render();
   }
 
+  // Vytvorí jednu kartu denníkového záznamu
   private createCard(entry: DiaryEntry): HTMLElement {
     const card = document.createElement("article");
     card.className = "diary-card";
@@ -62,21 +76,27 @@ export class Recents {
     const status = document.createElement("p");
     status.textContent = entry.status;
 
-    content.append(title, status);
-
     const arrow = document.createElement("span");
     arrow.className = "arrow";
     arrow.textContent = "›";
 
     card.append(icon, content, arrow);
 
+    // Otvorí detail záznamu
     card.addEventListener("click", () => {
       this.options.onOpen(entry);
     });
 
+    // Relatívny dátum, napr. „pred 3 dňami“
+    const relativeDate = document.createElement("small");
+    relativeDate.textContent = dayjs(entry.date).fromNow();
+
+    content.append(title, relativeDate, status);
+
     return card;
   }
 
+  // Vytvorí SVG ikonku podľa typu záznamu
   private createIcon(type: IconType): SVGSVGElement {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 
@@ -121,11 +141,8 @@ export class Recents {
     return svg;
   }
 
+  // formátuje dátum
   private formatDate(value: string): string {
-    return new Intl.DateTimeFormat("sk-SK", {
-      weekday: "long",
-      day: "numeric",
-      month: "long"
-    }).format(new Date(value));
+  return dayjs(value).format("dddd D. MMMM");
   }
 }
