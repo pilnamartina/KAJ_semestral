@@ -1,7 +1,11 @@
+// Typy možných nálad používateľa
 export type Mood = "happy" | "ok" | "sad" | "tired";
 
+// Typy miest výskytu ekzému
 export type SkinArea = "face" | "hands" | "arms" | "legs" | "body";
 
+
+// Dátový model jedného denníkového záznamu
 export interface DiaryEntryData {
   id: string;
   date: string;

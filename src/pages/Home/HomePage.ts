@@ -5,12 +5,14 @@ import { Recents } from "../../components/Recents/Recents";
 import { NewDiaryButton } from "../../components/NewDiary/NewDiary";
 import { BasePage } from "../BasePage";
 import "./home.css";
-
 export class HomePage extends BasePage {
 
+  // Domovská stránka aplikácie
   constructor(root: HTMLElement, private navigate: (route: Route) => void) {
   super(root);
   }
+
+  // Vykreslí domovskú stránku so search boxom, tlačidlom a poslednými záznamami
   render(): void {
     const entries = StorageService.getAll();
 
@@ -18,6 +20,7 @@ export class HomePage extends BasePage {
 
     const section = this.createPage();
 
+    // Vytvorenie vyhľadávacieho poľa
     const searchBox = document.createElement("label");
     searchBox.className = "search-box";
 
@@ -35,21 +38,23 @@ export class HomePage extends BasePage {
       onClick: () => this.navigate("new")
     }).render();
 
-    const recentsRoot = document.createElement("div");
-    recentsRoot.id = "recentsRoot";
+    // Kontajner pre zoznam posledných záznamov
+    const recentBoxes = document.createElement("div");
+    recentBoxes.id = "recentsRoot";
 
-    section.append(searchBox, newDiaryButton, recentsRoot);
+    section.append(searchBox, newDiaryButton, recentBoxes);
     this.root.appendChild(section);
 
+    // Funkcia na zobrazenie posledných záznamov
     const renderRecents = (query = ""): void => {
-      recentsRoot.replaceChildren();
+      recentBoxes.replaceChildren();
 
       const recents = new Recents({
         entries,
         onOpen: (entry) => this.openDetail(entry)
       });
 
-      recentsRoot.appendChild(recents.update(entries, query));
+      recentBoxes.appendChild(recents.update(entries, query));
     };
 
     searchInput.addEventListener("input", () => {
@@ -59,10 +64,12 @@ export class HomePage extends BasePage {
     renderRecents();
   }
 
+  // Otvorí detail vybraného záznamu
   private openDetail(entry: DiaryEntry): void {
     const modal = document.createElement("aside");
     modal.className = "detail-modal";
 
+    // Tlačidlo na zatvorenie okna
     const closeButton = document.createElement("button");
     closeButton.className = "close-button";
     closeButton.type = "button";
@@ -71,9 +78,11 @@ export class HomePage extends BasePage {
     const title = document.createElement("h2");
     title.textContent = "Detail záznamu";
 
+    // Web komponent zobrazujúci skóre ekzému
     const badge = document.createElement("eczema-badge");
     badge.setAttribute("score", String(entry.score));
 
+    // Textové informácie o zázname
     const date = document.createElement("p");
     date.textContent = `Dátum: ${entry.date}`;
 
@@ -102,6 +111,7 @@ export class HomePage extends BasePage {
       note
     );
 
+    // Ak má záznam fotku, zobrazí sa v detaile
     if (entry.photo) {
       const photo = document.createElement("img");
       photo.className = "skin-photo";
@@ -113,19 +123,23 @@ export class HomePage extends BasePage {
     modal.appendChild(deleteButtonRoot);
     document.body.appendChild(modal);
 
+    // Zatvorenie detailu
     closeButton.addEventListener("click", () => {
       modal.remove();
     });
 
+    // Dynamické načítanie komponentu Button až pri otvorení detailu
     import("../../components/Button/Button").then(({ Button }) => {
       const deleteButton = new Button({
         text: "Vymazať záznam",
         variant: "delete",
         onClick: () => {
+          // Zvuk pri vymazaní záznamu
           const sound = new Audio("/delete.mp3");
           sound.volume = 0.4;
           sound.play();
 
+          // Vymazanie záznamu a obnovenie stránky
           StorageService.delete(entry.id);
           modal.remove();
           this.render();

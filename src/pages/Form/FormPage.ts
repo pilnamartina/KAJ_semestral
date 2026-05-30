@@ -6,6 +6,7 @@ import { Button } from "../../components/Button/Button";
 import { BasePage } from "../BasePage";
 import "./form.css";
 
+// Stránka formulára na vytvorenie nového denníkového záznamu
 export class FormPage extends BasePage {
 
   private photo?: string;
@@ -188,6 +189,8 @@ export class FormPage extends BasePage {
     return label;
   }
 
+  
+  // Načítanie vybranej fotografie pomocou FileReader API
   private loadPhoto(input: HTMLInputElement): void {
     const file = input.files?.[0];
 

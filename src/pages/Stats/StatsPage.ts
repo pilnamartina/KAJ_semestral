@@ -3,8 +3,10 @@ import type { DiaryEntryData } from "../../types";
 import { BasePage } from "../BasePage";
 import "./stats.css";
 
+// Stránka zobrazujúca štatistiky denníkových záznamov
 export class StatsPage extends BasePage {
 
+  // Vykreslí stránku so štatistikami a grafom
   render(): void {
     this.clearRoot();
     const entries = StorageService.getAll();
@@ -19,16 +21,17 @@ export class StatsPage extends BasePage {
     this.root.appendChild(page);
   }
 
+  // Vytvorí prehľad základných štatistík
   private createStatsGrid(entries: DiaryEntryData[]): HTMLElement {
     const grid = document.createElement("section");
     grid.className = "stats-grid";
 
-    const average = this.getAverageScore(entries);
+    const avg = this.getAverageScore(entries);
     const topTrigger = this.getTopTrigger(entries.flatMap((entry) => entry.triggers));
 
     grid.append(
       this.createStatCard(String(entries.length), "záznamov"),
-      this.createStatCard(`${average}/10`, "priemerné score"),
+      this.createStatCard(`${avg}/10`, "priemerné score"),
       this.createStatCard(topTrigger, "najčastejší spúšťač")
     );
 
@@ -49,6 +52,7 @@ export class StatsPage extends BasePage {
     return article;
   }
 
+  // Vytvorenie grafu vývoja ekzému
   private createChartCard(entries: DiaryEntryData[]): HTMLElement {
     const card = document.createElement("section");
     card.className = "chart-card";
@@ -63,6 +67,7 @@ export class StatsPage extends BasePage {
     return card;
   }
 
+  // Vytvorí SVG čiarový graf podľa posledných záznamov
   private createSvgChart(entries: DiaryEntryData[]): SVGSVGElement {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 
@@ -70,12 +75,14 @@ export class StatsPage extends BasePage {
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "Graf vývoja ekzému");
 
+    // Vytvorenie osi X
     const axisX = document.createElementNS("http://www.w3.org/2000/svg", "line");
     axisX.setAttribute("x1", "25");
     axisX.setAttribute("y1", "125");
     axisX.setAttribute("x2", "335");
     axisX.setAttribute("y2", "125");
 
+    // Vytvorenie osi Y
     const axisY = document.createElementNS("http://www.w3.org/2000/svg", "line");
     axisY.setAttribute("x1", "25");
     axisY.setAttribute("y1", "20");
@@ -84,6 +91,7 @@ export class StatsPage extends BasePage {
 
     svg.append(axisX, axisY);
 
+    // Ak nie sú uložené žiadne záznamy, zobrazí sa text
     if (entries.length === 0) {
       const emptyText = document.createElementNS("http://www.w3.org/2000/svg", "text");
       emptyText.setAttribute("x", "70");
@@ -93,15 +101,18 @@ export class StatsPage extends BasePage {
       return svg;
     }
 
-    const visibleEntries = [...entries].slice(0, 7).reverse();
+// Zobrazenie maximálne posledných 7 záznamov
+const visibleEntries = [...entries].slice(0, 7).reverse();
 
 const chartWidth = 300;
 const chartHeight = 90;
 const startX = 35;
 const startY = 125;
-const stepX =
-  visibleEntries.length > 1 ? chartWidth / (visibleEntries.length - 1) : 0;
 
+// Výpočet rozostupu bodov na osi X
+const stepX = visibleEntries.length > 1 ? chartWidth / (visibleEntries.length - 1) : 0;
+
+// Výpočet súradníc bodov grafu
 const points = visibleEntries
   .map((entry, index) => {
     const score = (entry.itchLevel + entry.rednessLevel) / 2;
@@ -112,10 +123,12 @@ const points = visibleEntries
   })
   .join(" ");
 
+// Čiara spájajúca body grafu  
 const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
 polyline.setAttribute("points", points);
 svg.appendChild(polyline);
 
+// Vykreslenie bodov grafu
 visibleEntries.forEach((entry, index) => {
   const score = (entry.itchLevel + entry.rednessLevel) / 2;
   const x = startX + index * stepX;
@@ -132,6 +145,7 @@ visibleEntries.forEach((entry, index) => {
 return svg;
   }
 
+  // Vypočíta priemerné skóre zo svrbenia a začervenania
   private getAverageScore(entries: DiaryEntryData[]): number {
     if (entries.length === 0) return 0;
 
@@ -141,6 +155,7 @@ return svg;
     );
   }
 
+  // Nájde najčastejšie sa vyskytujúci spúšťač zo všetkých záznamov
   private getTopTrigger(triggers: string[]): string {
     if (triggers.length === 0) return "žiadny";
 
