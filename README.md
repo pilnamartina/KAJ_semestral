@@ -1,3 +1,41 @@
+# Spustenie aplikácie
+
+### 1. Naklonovanie repozitára
+
+```bash
+git clone https://gitlab.fel.cvut.cz/pilnama2/kaj.git
+```
+
+### 2. Prechod do priečinka projektu
+
+```bash
+cd kaj
+```
+
+### 3. Inštalácia závislostí
+
+```bash
+npm install
+```
+
+### 4. Spustenie vývojového servera
+
+```bash
+npm run dev
+```
+
+### 5. Otvorenie aplikácie
+
+Po úspešnom spustení sa v termináli zobrazí adresa podobná:
+
+```txt
+http://localhost:5173
+```
+
+Túto adresu otvorte v internetovom prehliadači.
+
+---
+
 # Eczema Diary
 
 Jednostránková webová aplikácia (SPA) vytvorená v **TypeScripte**, určená na zaznamenávanie a sledovanie priebehu atopického ekzému. Používateľ môže vytvárať denníkové záznamy, evidovať príznaky, spúšťače, používané krémy, fotografie pokožky a následne sledovať štatistiky vývoja ochorenia.
