@@ -6,6 +6,7 @@ import { HomePage } from "./pages/Home/HomePage";
 import { FormPage } from "./pages/Form/FormPage";
 import { StatsPage } from "./pages/Stats/StatsPage";
 import { Navbar } from "./components/Navbar/Navbar";
+import { ConnectionStatus } from "./components/Connection/Connection";
 
 const app = document.querySelector("#app") as HTMLElement;
 
@@ -29,6 +30,9 @@ const router = new Router(pageRoot, {
   new: () => new FormPage(pageRoot, (route) => router.navigate(route)).render(),
   stats: () => new StatsPage(pageRoot).render()
 });
+
+const connectionStatus = new ConnectionStatus();
+document.querySelector(".topbar")?.after(connectionStatus.render());
 
 function renderNavbar(): void {
   navbarRoot.replaceChildren();

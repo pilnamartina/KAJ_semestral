@@ -166,3 +166,12 @@ h2 {
     width: 100%;
   }
 }
+
+#connectionStatus {
+  margin: 0 0 16px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffffaa;
+  text-align: center;
+  font-weight: bold;
+}
