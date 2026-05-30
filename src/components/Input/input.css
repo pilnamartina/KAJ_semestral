@@ -1,0 +1,30 @@
+.app-input {
+  display: grid;
+  gap: 6px;
+}
+
+.app-input-label {
+  font-weight: 600;
+}
+
+.app-input input {
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 11px;
+  background: white;
+  width: 100%;
+}
+
+.app-input input:focus {
+  outline: none;
+  border-color: #ff8894;
+}
+
+.app-input input[type="range"] {
+  padding: 0;
+  accent-color: #ff8894;
+}
+
+.app-input input[type="file"] {
+  background: #fffafa;
+}

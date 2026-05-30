@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  color: #181818;
+  background: #f6eeee;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.phone {
+  width: min(100%, 440px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ffc0cb 0 32px,
+      #ffd3d7 32px 64px,
+      #ffe7b4 64px 96px,
+      #ffc7cd 96px 128px
+    );
+  border: 6px solid #5b4a4a;
+  box-shadow: 0 0 40px #0003;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.page {
+  animation: fadeIn 0.25s ease;
+}
+
+h2 {
+  font-size: 26px;
+  margin: 20px 0 16px;
+}
+
+@media (max-width: 460px) {
+  .phone {
+    border: none;
+    padding: 14px;
+  }
+
+  .topbar h1 {
+    font-size: 25px;
+  }
+}
+
+.page {
+  & h2::after {
+    content: " ✨";
+  }
+
+  & .entry-form > label:first-child {
+    font-weight: bold;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 80px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@media (min-width: 900px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .phone {
+    width: 100%;
+
+    max-width: none;
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    padding: 32px 42px;
+
+    border: none;
+
+    box-shadow: none;
+
+    display: grid;
+
+    grid-template-columns:
+      240px
+      minmax(0, 1fr);
+
+    grid-template-rows:
+      auto
+      1fr;
+
+    gap: 28px;
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+
+    margin: 0;
+  }
+
+  .topbar h1 {
+    font-size: 48px;
+  }
+
+  #navbarRoot {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  main {
+    grid-column: 2;
+    grid-row: 2;
+
+    min-width: 0;
+  }
+
+  .page {
+    width: 100%;
+  }
+}
+
+#connectionStatus {
+  margin: 0 0 16px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffffaa;
+  text-align: center;
+  font-weight: bold;
+}

@@ -1,0 +1,60 @@
+.stats-page {
+  width: 100%;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.stats-grid article,
+.chart-card {
+  background: #ffffffaa;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 6px 10px #0002;
+}
+
+.stats-grid strong {
+  display: block;
+  font-size: 24px;
+}
+
+.stats-grid span {
+  font-size: 13px;
+}
+
+.chart-card {
+  margin-top: 18px;
+}
+
+.chart-card svg {
+  width: 100%;
+  height: auto;
+}
+
+.chart-card svg line {
+  stroke: #333;
+  stroke-width: 3;
+}
+
+.chart-card svg polyline {
+  fill: none;
+  stroke: #ff6574;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-card svg circle {
+  fill: #ffce58;
+  stroke: #333;
+  stroke-width: 2;
+}
+
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

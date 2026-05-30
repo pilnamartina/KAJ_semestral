@@ -1,0 +1,19 @@
+.eczema-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px #0002;
+}
+
+.eczema-badge-low {
+  background: #dbffd7;
+}
+
+.eczema-badge-medium {
+  background: #fff3a8;
+}
+
+.eczema-badge-high {
+  background: #ff9ea8;
+}
