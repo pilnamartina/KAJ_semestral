@@ -1,0 +1,26 @@
+.app-button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  border-radius: 18px;
+  padding: 12px 18px;
+  box-shadow: 0 5px 8px #0002;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 14px #0003;
+}
+
+.app-button.primary {
+  background: #dfffd8;
+}
+
+.app-button.delete {
+  background: #ff9ba7;
+}
+
+.app-button.nav {
+  background: #ffffffdd;
+}

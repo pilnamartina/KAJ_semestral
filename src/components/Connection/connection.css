@@ -1,0 +1,16 @@
+.connection-status {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #ffffffaa;
+  font-weight: bold;
+  box-shadow: 0 4px 8px #0002;
+}
+
+.connection-status.online {
+  background: #dbffd7;
+}
+
+.connection-status.offline {
+  background: #ffdfe4;
+}
